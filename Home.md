@@ -6,7 +6,7 @@
 * [Reference Manual](http://www.yoctoproject.org/docs/1.7.1/ref-manual/ref-manual.html)
 
 ## Структура слоя meta-sk
-* конфигурации плат
+* [Конфигурации плат](https://github.com/macros64/yocto-starterkit/wiki/конфигурации-плат)
 * рецепты U-Boot
 * рецепты ядра
 * рецепты образов (image)
