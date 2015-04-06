@@ -4,8 +4,9 @@
 * [BSP Developer's Guide](http://www.yoctoproject.org/docs/1.7.1/bsp-guide/bsp-guide.html)
 * [Development Manual](http://www.yoctoproject.org/docs/1.7.1/dev-manual/dev-manual.html)
 * [Reference Manual](http://www.yoctoproject.org/docs/1.7.1/ref-manual/ref-manual.html)
+
 ## Структура слоя meta-sk
-* [конфигурации плат]
-* [рецепты U-Boot]
-* [рецепты ядра]
-* [рецепты образов (image)]
+* конфигурации плат
+* рецепты U-Boot
+* рецепты ядра
+* рецепты образов (image)
