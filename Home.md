@@ -9,4 +9,4 @@
 * [Конфигурации плат](https://github.com/macros64/yocto-starterkit/wiki/конфигурации-плат)
 * [Рецепты U-Boot](https://github.com/macros64/yocto-starterkit/wiki/Рецепты-U-Boot)
 * рецепты ядра
-* рецепты образов (image)
+* рецепты образов системы (image)
