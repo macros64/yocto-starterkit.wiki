@@ -2,7 +2,8 @@
 ### Установка необходимых пакетов
 Для начала работы нам нужна Linux-система. У меня Linux Mint 17, но должно работать с незначительными изменениями на других системах. Первый шаг - установка нужных пакетов:
 
-    $ sudo apt-get install gawk wget git-core diffstat unzip texinfo build-essential chrpath libsdl1.2-dev xterm curl
+> $ sudo apt-get install gawk wget git-core diffstat unzip texinfo build-essential chrpath libsdl1.2-dev xterm curl
+
 После этого нужно установить утилиту **repo** от Google
 
     $ cd <папка для repo>
