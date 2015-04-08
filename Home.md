@@ -1,12 +1,52 @@
-Добро пожаловать.
-Основной источник вдохновения [Freescale Yocto Training](https://community.freescale.com/docs/DOC-94849)
-## Документация Yocto 1.7.1:
-* [BSP Developer's Guide](http://www.yoctoproject.org/docs/1.7.1/bsp-guide/bsp-guide.html)
-* [Development Manual](http://www.yoctoproject.org/docs/1.7.1/dev-manual/dev-manual.html)
-* [Reference Manual](http://www.yoctoproject.org/docs/1.7.1/ref-manual/ref-manual.html)
+## Быстрый старт
+### Установка необходимых пакетов
+Для начала работы нам нужна Linux-система. У меня Linux Mint 17, но должно работать с незначительными изменениями на других системах. Первый шаг - установка нужных пакетов:
+
+    $ sudo apt-get install gawk wget git-core diffstat unzip texinfo build-essential chrpath libsdl1.2-dev xterm curl
+После этого нужно установить утилиту **repo** от Google
+
+    $ cd <папка для repo>
+    $ curl https://storage.googleapis.com/git-repo-downloads/repo > ./repo
+    $ chmod a+x ./repo
+Обратите внимание, что папка для repo должна быть в переменной PATH для того, чтобы можно было без проблем использовать эту команду. Этого можно добиться создав (если его не было) каталог bin в домашней папке, он по умолчанию находится в PATH. При желании можно использовать любой другой каталог для repo, просто добавьте его в PATH. Это можно сделать, отредактировав ~/.profile
+### Скачивание исходников
+Теперь нужно создать рабочую папку, где будут храниться все исходники и готовые образы. Она может быть где угодно, главное чтобы были нанее права у текущего пользователя. Далее необходимо инициализировать ее с помощью repo:
+
+    $ mkdir ~/yocto-sk
+    $ cd ~/yocto-sk
+    $ repo init -u https://github.com/macros64/yocto-starterkit
+Этот процесс не займет много времени, в отличие от синхронизации папки, которая может занять много времени, в зависимости от скорости интернет-соединения и производительности компьютера.
+
+    $ repo sync
+По завершению процесса у нас все готово к работе с yocto
+### Сборка образа
+Мы находимся внутри нашей рабочей папки, созданной на предыдущих шагах. Текущая задача: создать рабочую папку для нашей платы, сконфигурировать и собрать образ системы для заливки на флешку. Начинаем с инициализации окружения и создания минимальной конфигурации. Процесс частично автоматизирован
+
+    $ source setup-environment <сборочная папка>
+Там нужно будет принять условия лицензии, но это мелочи. По окончании работы скрипта у нас есть сборочная папка и необходимые настройки окружения. Далее нужно указать нашу плату в файле **conf/local.conf**
+
+    MACHINE ??= 'imx6qsabresd'
+Вместо значения по умолчанию необходимо указать нашу плату, например **sk-holaduo** Далее, пока у меня не дошли руки перепилить скрипт инициализации окружения, необходимо дать знать yocto про наш BSP-слой. Делается это редактированием файла **bblayers.conf** и дописыванием нашего слоя в общий список используемых слоев
+
+    привести пример готового файла
+Все, можно запускать процесс сборки образа. Например так:
+
+    $ bitbake sk-image-core
+Полный список доступных образов системы можно узнать командой
+
+    $ find ../sources -name *image*
+Правда не факт, что все они соберутся без плясок с бубном. Список проверенных образов:
+* sk-image-core - минимальный образ системы
+* core-image-base - по сути то же самое, что и выше
 
 ## Структура слоя meta-sk
 * [Конфигурации плат](https://github.com/macros64/yocto-starterkit/wiki/конфигурации-плат)
 * [Рецепты U-Boot](https://github.com/macros64/yocto-starterkit/wiki/Рецепты-U-Boot)
 * [Рецепты ядра](https://github.com/macros64/yocto-starterkit/wiki/Рецепты-ядра)
 * [Рецепты образов системы (image)](https://github.com/macros64/yocto-starterkit/wiki/Рецепты-образов-системы)
+
+Основной источник вдохновения [Freescale Yocto Training](https://community.freescale.com/docs/DOC-94849)
+## Документация Yocto 1.7.1:
+* [BSP Developer's Guide](http://www.yoctoproject.org/docs/1.7.1/bsp-guide/bsp-guide.html)
+* [Development Manual](http://www.yoctoproject.org/docs/1.7.1/dev-manual/dev-manual.html)
+* [Reference Manual](http://www.yoctoproject.org/docs/1.7.1/ref-manual/ref-manual.html)
